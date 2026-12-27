@@ -2,7 +2,7 @@
 
 A personal AI agent harness. Run a question through independent research sessions, check which sources appear and produce a draft video script. The evidence stays alongside the draft for review.
 
-## Habit studio
+## Research Exchange\n\n[Reciprocal review pilot](exchange/) with seven-day follow-up and printable draft papers. Run the independent tests with Node 24 using `node exchange/test.mjs`.\n\n## Habit studio
 
 Run the following command and open [the local app](http://127.0.0.1:8765/).
 
