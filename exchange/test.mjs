@@ -58,3 +58,55 @@ const page = await (
 ).text();
 new Function(page.split("<script>")[1].split("</script>")[0]);
 console.log("Exchange checks passed");
+
+import { planner } from "./worker/index.js";
+const assistant = planner();
+for (const [idea, kind] of [
+  ["Will participants return a review in seven days?", "exchange"],
+  ["Does my driving range swing hold up on the golf course?", "golf"],
+  ["Will AI assistants cite a new website?", "search"],
+  ["Compare two methods for reading faster", "paired"],
+]) {
+  const draft = assistant.draft(idea);
+  assert.equal(draft.key, kind);
+  assert.deepEqual(assistant.parse(JSON.stringify(draft.fields)), draft.fields);
+}
+const proposal = assistant.draft("Will users reciprocate reviews?").fields;
+assert.throws(() => assistant.parse('{"title":"Partial response"}'));
+assert.throws(() =>
+  assistant.parse(JSON.stringify({ ...proposal, metric: "X".repeat(201) })),
+);
+assert.throws(() => assistant.draft(""));
+const submit = { ...proposal, action: "join", consent: true };
+await assert.rejects(
+  exchange(db, "d", { ...submit, analysis: "X".repeat(351) }),
+);
+assert.equal((await exchange(db, "d")).me, undefined);
+const saved = await exchange(db, "d", submit);
+assert.equal(saved.me.hypothesis, proposal.hypothesis);
+assert.equal(saved.me.participants, proposal.participants);
+const member = await exchange(db, "a");
+assert.equal(
+  member.others.find((p) => p.id === saved.me.id).analysis,
+  proposal.analysis,
+);
+assert.equal(member.me.hypothesis, null);
+assert.equal((await exchange(db, "spectator")).others, undefined);
+await exchange(db, "d", { action: "leave" });
+assert.equal(
+  raw.prepare("select count(*) as n from protocol_details").get().n,
+  0,
+);
+const client = page.split("<script>")[1].split("</script>")[0];
+const init = client.slice(0, client.lastIndexOf("send()"));
+const testPage = new Function(
+  "document",
+  "window",
+  init + ';state={stats:{}};show("plan");return {builder,outline,form}',
+)({ getElementById: () => ({}), addEventListener: () => {} }, {});
+assert(testPage.form().includes("Research assistant"));
+assert(
+  testPage.outline({ ...proposal, title: "<i>text</i>" }).includes("&lt;i&gt;"),
+);
+assert(!testPage.outline(proposal).includes("undefined"));
+console.log("Research assistant checks passed");
