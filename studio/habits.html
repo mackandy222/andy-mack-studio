@@ -1,0 +1,556 @@
+<!doctype html>
+<html lang="en-GB">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <title>100X · Habit studio</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      background: #f6f5ee;
+      color: #153e37;
+      margin: auto;
+      max-width: 950px;
+      padding: 0 22px 40px;
+      font:
+        16px/1.5 system-ui,
+        sans-serif;
+    }
+    header,
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    header {
+      padding: 24px 0;
+      border-bottom: 1px solid #d5dad0;
+    }
+    b.logo {
+      font: bold italic 30px Arial;
+      letter-spacing: -2px;
+    }
+    small,
+    .sub {
+      color: #536963;
+      font-size: 14px;
+    }
+    h1,
+    h2 {
+      font: normal clamp(34px, 6vw, 52px)/1.1 Georgia;
+      margin: 12px 0 20px;
+      letter-spacing: -1px;
+    }
+    h2 {
+      font-size: 29px;
+    }
+    p {
+      margin: 8px 0 16px;
+    }
+    main {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 18px;
+    }
+    article,
+    aside,
+    dialog {
+      border: 1px solid #d9e0d6;
+      background: #fffefa;
+      border-radius: 22px;
+      padding: 24px;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+    article {
+      background: #123f37;
+      color: #fffef0;
+      border: none;
+      position: relative;
+      overflow: hidden;
+      padding: 28px;
+    }
+    svg {
+      display: block;
+      width: calc(100% + 56px);
+      margin: -28px -28px 24px;
+    }
+    article .sub {
+      color: #cfdfd2;
+    }
+    label,
+    .tag {
+      font-weight: 650;
+      font-size: 14px;
+      display: block;
+      margin: 10px 0 5px;
+    }
+    .tag {
+      letter-spacing: 1.5px;
+      font-size: 11px;
+      text-transform: uppercase;
+    }
+    button,
+    select,
+    input,
+    textarea {
+      font: inherit;
+      border: 1px solid #bdcec5;
+      border-radius: 12px;
+      padding: 11px;
+      background: white;
+      color: #153e37;
+      max-width: 100%;
+    }
+    button {
+      cursor: pointer;
+      font-weight: 650;
+      padding: 11px 16px;
+      background: transparent;
+    }
+    button:hover {
+      filter: brightness(0.92);
+      text-decoration: underline;
+    }
+    button:disabled {
+      opacity: 0.55;
+    }
+    .primary {
+      background: #164f42;
+      color: white;
+      border: 0;
+    }
+    article button {
+      color: white;
+      border-color: #76a294;
+    }
+    article .primary {
+      background: #e2f897;
+      color: #103d33;
+    }
+    input,
+    textarea,
+    select {
+      width: 100%;
+    }
+    textarea {
+      resize: vertical;
+    }
+    dialog {
+      width: 490px;
+      color: inherit;
+      max-height: 92dvh;
+    }
+    dialog::backdrop {
+      background: #102e29a8;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #d7ddd2;
+      margin: 20px 0;
+    }
+    #week {
+      display: flex;
+      gap: 5px;
+      margin: 12px 0;
+      justify-content: space-between;
+    }
+    .day {
+      text-align: center;
+      font-size: 12px;
+    }
+    .day span {
+      display: block;
+      background: #edf0e9;
+      border-radius: 50%;
+      width: 30px;
+      line-height: 30px;
+      margin-top: 6px;
+    }
+    .day .yes {
+      background: #dff299;
+    }
+    .out {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      color: #225f51;
+    }
+    summary {
+      cursor: pointer;
+      padding: 12px 0;
+      font-weight: 600;
+    }
+    a {
+      color: inherit;
+    }
+    footer {
+      margin-top: 20px;
+    }
+    @media (max-width: 720px) {
+      main {
+        grid-template-columns: 1fr;
+      }
+      body {
+        padding: 0 14px 30px;
+      }
+      article,
+      aside {
+        padding: 20px;
+      }
+      svg {
+        width: calc(100% + 40px);
+        margin: -20px -20px 15px;
+      }
+      header {
+        padding: 16px 0;
+      }
+    }
+  </style>
+  <header>
+    <div><b class="logo">100X</b> &nbsp; by Andy Mack</div>
+    <button id="edit">Design my habit</button>
+  </header>
+  <p class="tag" id="date"></p>
+  <h1>One small step today.</h1>
+  <main>
+    <article>
+      <svg viewBox="0 0 580 145" aria-hidden="true">
+        <rect width="580" height="145" fill="#b3daca" />
+        <circle cx="414" cy="85" r="57" fill="#ffbc70" />
+        <path fill="#79b4a2" d="M0 70Q100 0 255 90T580 39V145H0" />
+        <path fill="#418977" d="M0 83Q140 140 300 88T580 102V145H0" />
+        <path fill="#246453" d="M0 57Q180 80 265 121T580 76V145H0" />
+        <path fill="#123f37" d="M0 87Q160 163 340 115T580 94V146H0" />
+        <path
+          fill="#e2f897"
+          d="M100 145Q128 118 260 121Q130 109 197 94Q158 109 294 120Q185 127 180 145"
+        />
+      </svg>
+      <div class="tag" id="goal"></div>
+      <div id="todo">
+        <p id="anchor"></p>
+        <h2 id="action"></h2>
+        <p id="reward" class="sub"></p>
+        <div class="row">
+          <button id="done" class="primary">I did it ✓</button
+          ><button id="practice">Rehearse</button>
+        </div>
+        <p id="guide" aria-live="polite"></p>
+        <details>
+          <summary>What got in the way?</summary>
+          <select id="reason" aria-label="Obstacle">
+            <option value="">Choose one</option>
+            <option>I forgot</option>
+            <option>Too much effort</option>
+            <option>It felt pointless</option>
+          </select>
+          <p id="tip"></p>
+          <button id="adjust">Adjust my plan</button>
+        </details>
+      </div>
+      <section id="success" hidden>
+        <h2>That's a win.</h2>
+        <p id="celebrate"></p>
+        <p class="sub">That counts for today. Anything else is optional.</p>
+        <button id="undo">Undo check-in</button>
+      </section>
+    </article>
+    <aside>
+      <span class="tag">Last seven days</span>
+      <div id="week"></div>
+      <small id="count"></small>
+      <hr />
+      <h2>Explore an idea</h2>
+      <label for="note">What caught your attention?</label>
+      <textarea
+        id="note"
+        rows="3"
+        maxlength="600"
+        placeholder="I hit it well on the range. What changes on the course?"
+      ></textarea>
+      <p class="sub">
+        Turn a note into a question you can test. Notes stay on this screen
+        until you reload.
+      </p>
+      <button class="primary" id="extend">Draft an experiment</button>
+      <p class="out" id="draft" aria-live="polite"></p>
+      <small class="info"></small>
+    </aside>
+  </main>
+  <footer>
+    <span id="storage" class="sub"></span>
+    <details>
+      <summary>Why this works</summary>
+      Start with something you want. Pick a routine that already happens where
+      you can do the action. Make it easy even on a busy day. Practise the
+      sequence and celebrate immediately in a way that feels genuine. If you
+      miss a day, adjust the plan and try again.
+      <p>
+        Adapted from BJ Fogg’s
+        <a href="https://www.behaviormodel.org/">Behaviour Model</a> and
+        <a href="https://www.tinyhabits.com/welcome">Tiny Habits</a>.
+      </p>
+    </details>
+  </footer>
+  <dialog id="editor">
+    <form id="plan">
+      <div class="row">
+        <h2>Design a habit</h2>
+        <button type="button" id="cancel">Cancel</button>
+      </div>
+      <label for="preset">Start with a goal</label
+      ><select id="preset">
+        <option value="">Your current plan</option>
+        <option>Discover ideas</option>
+        <option>Learn from customers</option>
+        <option>Test assumptions</option>
+        <option>Share knowledge</option>
+        <option>Write my own</option>
+      </select>
+      <label for="why">What matters to me?</label
+      ><input id="why" required maxlength="100" />
+      <label for="when">After I…</label
+      ><input id="when" required maxlength="120" />
+      <label for="what">I will…</label
+      ><input id="what" maxlength="140" required />
+      <small
+        >Could you do this on your busiest day? Try one word or one tap.</small
+      >
+      <label for="how">I’ll celebrate immediately by…</label
+      ><input id="how" maxlength="120" required />
+      <p class="sub">
+        Changing the plan starts a fresh seven-day view. Past check-ins stay on
+        this device.
+      </p>
+      <div class="row">
+        <button class="primary">Save habit</button
+        ><button type="button" id="design">Ask AI for ideas</button>
+      </div>
+      <p id="suggest" class="out" aria-live="polite"></p>
+      <small class="info"></small>
+    </form>
+  </dialog>
+  <script>
+    const el = (id) => document.getElementById(id);
+    const presets = [
+      [
+        "Discover ideas",
+        "sit down on the train",
+        "write down one question",
+        "smiling and saying “Good catch”",
+      ],
+      [
+        "Learn from customers",
+        "open my feedback inbox",
+        "highlight one customer frustration",
+        "giving myself a nod",
+      ],
+      [
+        "Test assumptions",
+        "open my project notes",
+        "name one thing I might be wrong about",
+        "saying “Worth checking”",
+      ],
+      [
+        "Share knowledge",
+        "close my laptop",
+        "say one thing I learnt aloud",
+        "taking a satisfied breath",
+      ],
+      ["", "", "", ""],
+    ];
+    const key = "andy100x.habit.v1",
+      fields = ["why", "when", "what", "how"];
+    let state = { plan: presets[0], id: 1, days: {} };
+    function warn() {
+      el("storage").textContent =
+        "Storage unavailable. This session may be temporary.";
+    }
+    try {
+      state = JSON.parse(localStorage.getItem(key)) || state;
+      el("storage").textContent = "Plan and check-ins saved in this browser.";
+    } catch {
+      warn();
+    }
+    const date = (offset = 0) => {
+      let d = new Date();
+      d.setDate(d.getDate() + offset);
+      return d;
+    };
+    const day = (d) => d.toLocaleDateString("en-GB");
+    function render() {
+      const [goal, anchor, action, reward] = state.plan;
+      el("date").textContent = date().toLocaleDateString("en-GB", {
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+      });
+      el("goal").textContent = goal;
+      el("anchor").textContent = "After I " + anchor + ",";
+      el("action").textContent = "I will " + action + ".";
+      el("reward").textContent = "Celebrate by " + reward + ".";
+      el("celebrate").textContent = el("reward").textContent;
+      const done = state.days[state.id]?.includes(day(date())) || false;
+      el("todo").hidden = done;
+      el("success").hidden = !done;
+      let n = 0;
+      el("week").replaceChildren();
+      for (let i = -6; i <= 0; i++) {
+        const d = date(i),
+          yes = state.days[state.id]?.includes(day(d));
+        const box = document.createElement("div"),
+          mark = document.createElement("span");
+        box.className = "day";
+        box.textContent = i
+          ? d.toLocaleDateString("en-GB", { weekday: "short" })
+          : "Today";
+        mark.textContent = yes ? "✓" : d.getDate();
+        mark.title = day(d);
+        if (yes) {
+          mark.className = "yes";
+          n++;
+        }
+        box.append(mark);
+        el("week").append(box);
+      }
+      el("count").textContent =
+        n +
+        " day" +
+        (n === 1 ? "" : "s") +
+        " practised. Every repetition counts.";
+    }
+    function save() {
+      try {
+        localStorage.setItem(key, JSON.stringify(state));
+      } catch {
+        warn();
+      }
+      render();
+    }
+    el("done").onclick = () => {
+      const days = (state.days[state.id] ??= []);
+      if (!days.includes(day(date()))) days.push(day(date()));
+      save();
+    };
+    el("undo").onclick = () => {
+      state.days[state.id] = state.days[state.id].filter(
+        (x) => x !== day(date()),
+      );
+      save();
+    };
+    el("practice").onclick = () =>
+      (el("guide").textContent =
+        "Imagine the moment you " +
+        state.plan[1] +
+        ". Now " +
+        state.plan[2] +
+        ". Celebrate by " +
+        state.plan[3] +
+        ". Repeat once. Rehearsal doesn’t log a check-in.");
+    el("reason").onchange = () =>
+      (el("tip").textContent = [
+        "",
+        "Pick a reliable routine right before you can act.",
+        "Shrink the action until it feels almost effortless.",
+        "Choose a goal you genuinely want. Which first step would feel worthwhile?",
+      ][el("reason").selectedIndex]);
+    function fill(values) {
+      fields.forEach((f, i) => (el(f).value = values[i]));
+      el("suggest").textContent = "";
+    }
+    el("edit").onclick = el("adjust").onclick = () => {
+      fill(state.plan);
+      el("preset").selectedIndex = 0;
+      el("editor").showModal();
+    };
+    el("preset").onchange = () =>
+      fill(presets[el("preset").selectedIndex - 1] || state.plan);
+    el("cancel").onclick = () => el("editor").close();
+    el("plan").onsubmit = (e) => {
+      e.preventDefault();
+      const p = fields.map((f) => el(f).value.trim());
+      if (p.includes("")) {
+        el("suggest").textContent = "Complete all four steps.";
+        return;
+      }
+      if (JSON.stringify(p) !== JSON.stringify(state.plan)) {
+        state.plan = p;
+        state.id++;
+        el("guide").textContent = "";
+        el("reason").selectedIndex = 0;
+        el("tip").textContent = "";
+      }
+      save();
+      el("editor").close();
+    };
+    const local = location.origin === "http://127.0.0.1:8765";
+    document
+      .querySelectorAll(".info")
+      .forEach(
+        (x) =>
+          (x.textContent = local
+            ? "AI sends your goal, routine, action and obstacle to Codex on request. Drafting also sends your note. Usage limits apply."
+            : "Offline preview. For live AI, run python3 -m studio.habits from the repository."),
+      );
+    async function ask(mode) {
+      const design = mode === "design",
+        out = el(design ? "suggest" : "draft"),
+        button = el(mode);
+      const [goal, routine, action] = design
+        ? fields.map((f) => el(f).value.trim())
+        : state.plan;
+      const note = design ? "" : el("note").value.trim();
+      if (!goal || (!design && !note)) {
+        out.textContent = design
+          ? "Add your goal first."
+          : "Write a note first.";
+        return;
+      }
+      const fallback =
+        "Offline prompt to copy into your AI assistant: " +
+        (design
+          ? "Suggest a tiny action for " +
+            goal +
+            " after I " +
+            routine +
+            ". Include an immediate celebration."
+          : "Turn this into a question, a small test and a reason I might be wrong. " +
+            note);
+      if (!local) {
+        out.textContent = fallback;
+        return;
+      }
+      button.disabled = true;
+      out.textContent = "Thinking…";
+      try {
+        const r = await fetch("/coach", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            mode,
+            goal,
+            routine,
+            action,
+            obstacle: el("reason").value,
+            note,
+          }),
+        });
+        out.textContent = (await r.text()) + (r.ok ? "" : "\n\n" + fallback);
+      } catch {
+        out.textContent =
+          "Could not reach the coach. Your plan is unchanged.\n" + fallback;
+      } finally {
+        button.disabled = false;
+      }
+    }
+    el("design").onclick = () => ask("design");
+    el("extend").onclick = () => ask("extend");
+    render();
+    document.addEventListener("visibilitychange", render);
+  </script>
+</html>

@@ -2,7 +2,19 @@
 
 A personal AI agent harness. Run a question through independent research sessions, check which sources appear and produce a draft video script. The evidence stays alongside the draft for review.
 
-## Try it locally
+## Habit studio
+
+Run the following command and open [the local app](http://127.0.0.1:8765/).
+
+    python3 -m studio.habits
+
+Choose one action you want to practise. Tie it to a familiar routine, rehearse it and celebrate immediately. If it feels too difficult, shrink it. The seven-day view counts practice days for the current plan. Changes start a new view. Plans and check-ins stay in browser storage. Clear local site data to remove them. Notes and AI replies disappear on reload.
+
+The optional coach can suggest a habit or turn an idea into a small experiment. Only a button press sends the current goal, routine, action and obstacle to the signed-in Codex CLI. Experiment drafting also includes the note. Usage limits apply. Keep the server on loopback and use a clean CLI profile. Copy the fallback prompt if Codex is unavailable, or open studio/habits.html directly for offline use.
+
+Based on BJ Fogg’s [Behaviour Model](https://www.behaviormodel.org/) and [Tiny Habits](https://www.tinyhabits.com/welcome). The four starter plans are examples you can edit.
+
+## Try the research workflow locally
 
 Python 3.10+ and the standard library are enough for the offline demo. From the repository root run
 
