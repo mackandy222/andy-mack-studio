@@ -1,6 +1,6 @@
-# Andy Mack Studio
+# 100X by Andy Mack
 
-Run a question through independent research sessions, check which sources appear and produce a draft video script. The evidence stays alongside the draft for review.
+A personal AI agent harness. Run a question through independent research sessions, check which sources appear and produce a draft video script. The evidence stays alongside the draft for review.
 
 ## Try it locally
 
@@ -29,3 +29,9 @@ Live mode uses a signed-in Codex CLI supporting ephemeral sessions and web searc
 - tests runs offline checks with a simulated agent.
 
 Outputs go to runs/ beside the selected experiment. Keep confidential experiments outside this repository. Inspect the sources yourself before publishing. A link does not establish a recommendation, successful retrieval or model training.
+
+## Building another workflow
+
+The first workflow measures how AI discovers sources. To reuse it for another topic, supply a new experiment folder. To test a different model, pass an adapter to studio.run as ask. It takes a prompt and an optional search boolean and returns a string. The workflow sends the brand to the review and production stages only.
+
+The aim of 100X is to measure useful outcomes per hour. The name is an ambition, not a measured productivity claim.
