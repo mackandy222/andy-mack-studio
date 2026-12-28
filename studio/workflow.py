@@ -3,6 +3,7 @@ import subprocess
 
 from .agents import agent, test_prompt
 from .scoring import score
+from .editorial import production_prompt
 
 
 def run(spec, folder, replay=None, ask=agent):
@@ -47,10 +48,7 @@ def run(spec, folder, replay=None, ask=agent):
                        'recommendations from mentions. Give one alternative explanation. ' + evidence)
         with output.open('a', encoding='utf-8') as file:
             file.write('\n\n## Evidence review\n\n' + critique)
-        draft = ask(guard + 'Draft a 60-second Andy Mack AI script, three shots and '
-                    'a post under 280 characters. Disclose I own ' + spec['brand'] +
-                    '. Explain the experiment for non-specialists. Evidence and review: ' +
-                    evidence + '\n' + critique)
+        draft = ask(guard + production_prompt(spec['brand'], evidence, critique))
         with output.open('a', encoding='utf-8') as file:
             file.write('\n\n## Draft for review\n\n' + draft)
     return rows

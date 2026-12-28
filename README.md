@@ -1,5 +1,7 @@
 # 100X by Andy Mack
 
+[Editorial standard](studio/editorial.md) · Live production loads this guide after the independent answers and evidence review. Personal scripts and performance records stay private.
+
 A personal AI agent harness. Run a question through independent research sessions, check which sources appear and produce a draft video script. The evidence stays alongside the draft for review.
 
 ## Research Exchange\n\n[Reciprocal review pilot](exchange/) with seven-day follow-up and printable draft papers. Run the independent tests with Node 24 using `node exchange/test.mjs`.\n\n## Habit studio
