@@ -13,4 +13,6 @@ class EditorialTests(unittest.TestCase):
     def test_input_is_preserved(self):
         result = production_prompt('Demo', '3 answers', 'Results inconclusive')
         self.assertTrue(result.endswith('3 answers\nResults inconclusive'))
-        self.assertIn('Disclose I own Demo', result)
+        self.assertIn('the creator owns Demo', result)
+        self.assertIn('Never auto-insert', result)
+        self.assertIn('upfront ad disclosure', result)
