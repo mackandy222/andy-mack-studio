@@ -16,3 +16,13 @@ class EditorialTests(unittest.TestCase):
         self.assertIn('the creator owns Demo', result)
         self.assertIn('Never auto-insert', result)
         self.assertIn('upfront ad disclosure', result)
+
+    def test_platform_direction_reaches_the_writer_only(self):
+        draft = production_prompt('Demo', 'evidence', 'review')
+        blind = test_prompt('What sources would you suggest?')
+        for rule in ('first frame', 'fully readable within two seconds',
+                     'timed storyboard', 'two or three concrete viewer benefits',
+                     'Muted check', 'YouTube Shorts', 'Instagram Reels',
+                     'TikTok', 'X video guidance', 'YouTube longer videos'):
+            self.assertIn(rule, draft)
+            self.assertNotIn(rule, blind)
